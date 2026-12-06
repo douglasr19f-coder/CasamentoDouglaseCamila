@@ -4,18 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Camila & Douglas - Nosso Casamento</title>
-
-<meta property="og:title" content="Camila & Douglas - Nosso Casamento" />
-<meta property="og:description" content="Venha celebrar este momento especial com a gente! Confira os detalhes, local, lista de presentes e confirme sua presença." />
-<meta property="og:image" content="https://douglasr19f-coder.github.io/CasamentoDouglaseCamila/Casamento.jpeg" />
-<meta property="og:url" content="https://douglasr19f-coder.github.io/CasamentoDouglaseCamila/" />
-<meta property="og:type" content="website" />
-
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Camila & Douglas - Nosso Casamento" />
-<meta name="twitter:description" content="Venha celebrar este momento especial com a gente! Confira os detalhes, local, lista de presentes e confirme sua presença." />
-<meta name="twitter:image" content="https://douglasr19f-coder.github.io/CasamentoDouglaseCamila/Casamento.jpeg" />
-
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--white:#fff;--olive-light:#F0F4EE;--olive-primary:#556B2F;--olive-dark:#38461E;--text-color:#2C332A}
@@ -62,11 +50,6 @@ section.s{padding:6rem 10%}
 .amazon-external-box p{font-size:1.15rem;color:#555;margin-bottom:2rem}
 .modal{display:none;position:fixed;z-index:2000;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(5px);justify-content:center;align-items:center}
 .modal-content{background:#fff;padding:3rem 2.5rem;border-radius:20px;width:90%;max-width:480px;text-align:center;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.15);max-height:92vh;overflow:auto}
-.pix-qrcode{display:flex;justify-content:center;align-items:center;min-height:220px;margin:1rem 0;padding:1rem;background:#fff;border:1px solid #eee;border-radius:12px}
-.pix-qrcode img,.pix-qrcode canvas{display:block;max-width:100%;height:auto}
-.pix-code{width:100%;min-height:90px;padding:.8rem;border:1px solid #ddd;border-radius:8px;background:#FAFAFA;font:.75rem monospace;resize:vertical;word-break:break-all}
-.btn-copy{margin-top:.7rem;background:var(--olive-dark)}
-.btn-copy:hover{background:var(--olive-primary)}
 .close-modal{position:absolute;top:20px;right:25px;font-size:1.8rem;cursor:pointer;color:#aaa}
 .close-modal:hover{color:var(--text-color)}
 .rsvp-form{max-width:650px;margin:0 auto;background:#fff;padding:3.5rem;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.03);border:1px solid rgba(85,107,47,.1)}
@@ -92,6 +75,18 @@ section.s{padding:4rem 5%}.rsvp-form{padding:2rem 1.3rem}.section-title{font-siz
 .pt{position:absolute;top:-24px;border-radius:80% 0 80% 0;background:rgba(255,255,255,.4);animation:pfall linear infinite;pointer-events:none}
 @keyframes pfall{0%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(28px,55vh,0) rotate(180deg)}100%{transform:translate3d(-14px,112vh,0) rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.couple.emblem,.hero h1,.hero p.d,.countdown-container{animation:none}.pt{display:none}}
+/* ---- fotos de fundo ---- */
+.hero{justify-content:flex-end}
+.hero-bg{background:linear-gradient(180deg,rgba(32,42,16,.74) 0%,rgba(32,42,16,.10) 28%,rgba(32,42,16,.16) 50%,rgba(32,42,16,.88) 100%),url(foto-vertical.jpg) center 20%/cover no-repeat;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07)}}
+@media (min-aspect-ratio:1/1){.hero-bg{background-image:linear-gradient(180deg,rgba(32,42,16,.74) 0%,rgba(32,42,16,.10) 28%,rgba(32,42,16,.16) 50%,rgba(32,42,16,.88) 100%),url(foto-horizontal.jpg);background-position:center 42%}}
+.hero-content{display:flex;flex-direction:column;align-items:center;width:100%;flex:1;min-height:calc(100vh - 130px)}
+.hero-content .couple.emblem{order:-1;width:min(132px,32vw);margin:0 auto auto}
+.hero h1{margin-top:1rem}
+.band{position:relative;height:clamp(300px,50vw,480px);background:var(--img) var(--pos)/cover no-repeat}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(32,42,16,0) 52%,rgba(32,42,16,.78))}
+.band p{position:absolute;z-index:1;left:0;right:0;bottom:1.5rem;margin:0;padding:0 1.2rem;text-align:center;color:#fff;font:italic 600 clamp(1.15rem,3.8vw,1.8rem)/1.35 'Cormorant Garamond',Georgia,serif;text-shadow:0 2px 12px rgba(0,0,0,.55)}
+@media (prefers-reduced-motion:reduce){.hero-bg{animation:none}}
 </style>
 </head>
 <body>
@@ -105,6 +100,7 @@ section.s{padding:4rem 5%}.rsvp-form{padding:2rem 1.3rem}.section-title{font-siz
     <li><a href="#rsvp">Confirmar presença</a></li>
   </ul></nav>
 </header>
+
 <section class="hero" id="inicio">
   <div class="hero-bg"></div>
   <div class="hero-content">
@@ -147,14 +143,14 @@ section.s{padding:4rem 5%}.rsvp-form{padding:2rem 1.3rem}.section-title{font-siz
     <div class="card">
       <h3>Data e Horário</h3>
       <p><strong>Data:</strong> 13 de Janeiro de 2027</p>
-      <p><strong>Horário da cerimônia:</strong> 15h30</p>
+      <p><strong>Horário da cerimônia:</strong> 16h30</p>
       <p style="margin-top:1rem">A cerimônia e a celebração acontecerão no mesmo local.</p>
       <p style="margin-top:.8rem;font-size:.95rem">Contamos com a sua presença desde o primeiro momento! Pedimos a gentileza de chegarem pontualmente, para que possamos celebrar cada instante juntos.</p>
     </div>
     <div class="card">
       <h3>Dress Code</h3>
       <p><strong>Social</strong></p>
-      <p style="margin-top:1rem;font-size:.9rem;color:#666">Pedimos gentilmente que evitem tons de branco e marfim. A paleta verde-oliva será reservada as madrinhas e o terno cinza será reservado aos padrinhos.</p>
+      <p style="margin-top:1rem;font-size:.9rem;color:#666">Pedimos gentilmente que evitem tons de branco e marfim. A paleta verde-oliva será reservada às madrinhas e o terno cinza será reservado aos padrinhos.</p>
     </div>
   </div>
 </section>
@@ -170,6 +166,8 @@ section.s{padding:4rem 5%}.rsvp-form{padding:2rem 1.3rem}.section-title{font-siz
     <div class="mapbox"><iframe title="Mapa do local" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Spetaculos+Eventos+R.+Alexandre+Magno+1005+Manaus+AM&output=embed"></iframe></div>
   </div>
 </section>
+
+<section class="band" style="--img:url(foto-horizontal.jpg);--pos:64% 45%" role="img" aria-label="Foto do casal na escadaria"><p>A nossa história não estaria completa sem vocês.</p></section>
 
 <section class="s" id="presentes">
   <h2 class="section-title">Lista de Presentes</h2>
@@ -191,13 +189,13 @@ section.s{padding:4rem 5%}.rsvp-form{padding:2rem 1.3rem}.section-title{font-siz
     <span class="close-modal" onclick="closePixModal()">&times;</span>
     <h3 id="modalGiftTitle" style="color:var(--olive-dark);margin-bottom:.3rem">Presentear</h3>
     <p id="modalGiftPrice" style="font-weight:700;color:var(--olive-primary);margin-bottom:1rem;font-size:1.1rem"></p>
-    <p style="font-size:.85rem;color:#666;margin-bottom:1rem">Escaneie o QR Code ou copie o Pix Copia e Cola:</p>
-    <div id="pixQrCode" class="pix-qrcode" aria-label="QR Code do Pix"></div>
-    <textarea id="pixCode" class="pix-code" readonly aria-label="Pix Copia e Cola"></textarea>
-    <button id="copyPixBtn" class="btn-buy btn-copy" type="button" onclick="copiarPix()">Copiar Pix Copia e Cola</button>
+    <p style="font-size:.85rem;color:#666;margin-bottom:1rem">Faça o Pix pelo nosso link do Nubank:</p>
+    <a class="btn-buy" target="_blank" rel="noopener" href="https://nubank.com.br/cobrar/46s99/6ac3d6f8-a3b5-4a90-8a27-a960f5dbddad">Abrir Pix (Nubank)</a>
     <p style="font-size:.9rem;color:#666;margin-top:1.4rem">Muito obrigado pelo carinho! 💚</p>
   </div>
 </div>
+
+<section class="band" style="--img:url(foto-vertical.jpg);--pos:center 40%" role="img" aria-label="Foto do casal em frente ao Teatro Amazonas"><p>Esperamos por você.</p></section>
 
 <section class="s" id="rsvp">
   <h2 class="section-title">Confirmação de Presença</h2>
@@ -217,7 +215,6 @@ section.s{padding:4rem 5%}.rsvp-form{padding:2rem 1.3rem}.section-title{font-siz
       </div>
       <p id="rsvpMsg" style="text-align:center;font-weight:600;color:var(--olive-dark);min-height:1.6em"></p>
       <button type="submit" class="btn-submit">Confirmar presença</button>
-      <P> Por gentileza, Confirmar presença até o dia 13/12/2026 </P>
     </form>
   </div>
 </section>
@@ -226,55 +223,17 @@ section.s{padding:4rem 5%}.rsvp-form{padding:2rem 1.3rem}.section-title{font-siz
 
 <script>
 var EMAILS="Douglasr1.9.f@gmail.com,Camedeiros36@gmail.com";
+// Cole aqui o endereço do Google Apps Script (veja o passo a passo). Enquanto estiver vazio, o site usa a lista abaixo e a confirmação vai por WhatsApp.
 var APPS_URL="https://script.google.com/macros/s/AKfycbzVBPeUsjloq_mBVrU77MHXRE65OOHtRezRU6I6m2WQapUODPGoycYkS9PadP5Rgcki/exec";
-var PIX_KEY="432daa05-c758-465e-8f9c-cfc11ace865f";
-var PIX_NAME="CAMILA E DOUGLAS";
-var PIX_CITY="MANAUS";
-var listaConvidados=["TAMARA FREITAS", "LUIZ PEREIRA", "LUIZA PEREIRA", "DOUGLAS SILVA", "ELOIZA BRITO", "MARIA CLARA", "FABIANE FERREIRA", "JONAS FERREIRA", "EVALDO BARBOSA", "DANIEL FREITAS", "MICHAEL FERREIRA", "ELIZANETE DA SILVA", "EDVALDO GUERREIRO", "ALIETE GUERREIRO", "ANTONIO SILVA", "CHRISTINA GOMES", "PAULO ELMER", "PIETRA SOPHIA", "DEBORA MENDONÇA", "DIEGO PENA", "THAIANE PESSOA", "EMMANUEL MOARES", "CINTHYA MORAES", "GISLENE GUIMARÃES", "RENAN FARIAS", "AMANDA BARROS", "REGILANE CASTELO", "REGIANE CASTELO", "RAIMUNDA CASTELO", "MARCOS PAULO", "GUTIERRE BARROS", "RYAN YURI", "BRUNA GARCIA", "PEDRO RADZINSKY", "VICTÓRIA MARCELLE", "FABIO ARTHUR", "KAROLINE AMARAL", "HANNAH LOUISE", "LIVIA VALENTINA", "GABRIELLI SILVA", "SUSE MARINHO", "NEILON REIS", "GISELLE ARAUJO", "ALFREDO SANTANA", "CLARICE MOARES", "EDUARDO SALERNO", "FELIPE VILELA", "RAYNÁ VALENTE","YASMYM MACIEL","JEAN FACCIO","MARCUS RAFAEL","KARINE ANDREZA","BERENICE BITTENCOURT","ADIRLEY LOPES","LORENA AGUIAR"];
+// Lista reserva (usada só se APPS_URL estiver vazio)
+var listaConvidados=["TAMARA FREITAS", "LUIZ PEREIRA", "LUIZA PEREIRA", "DOUGLAS SILVA", "ELOIZA BRITO", "MARIA CLARA", "FABIANE FERREIRA", "JONAS FERREIRA", "EVALDO BARBOSA", "DANIEL FREITAS", "MICHAEL FERREIRA", "ELIZANETE DA SILVA", "EDVALDO GUERREIRO", "ALIETE GUERREIRO", "ANTONIO SILVA", "CHRISTINA GOMES", "PAULO ELMER", "PIETRA SOPHIA", "DEBORA MENDONÇA", "DIEGO PENA", "THAIANE PESSOA", "EMMANUEL MOARES", "CINTHYA MORAES", "GISLENE GUIMARÃES", "RENAN FARIAS", "AMANDA BARROS", "REGILANE CASTELO", "REGIANE CASTELO", "RAIMUNDA CASTELO", "MARCOS PAULO", "GUTIERRE BARROS", "RYAN YURI", "BRUNA GARCIA", "PEDRO RADZINSKY", "VICTÓRIA MARCELLE", "FABIO ARTHUR", "KAROLINE AMARAL", "HANNAH LOUISE", "LIVIA VALENTINA", "GABRIELLI SILVA", "SUSE MARINHO", "NEILON REIS", "GISELLE ARAUJO", "ALFREDO SANTANA", "CLARICE MOARES", "EDUARDO SALERNO", "FELIPE VILELA", "RAYNÁ VALENTE"];
 
-var T=new Date("2027-01-13T15:30:00-04:00").getTime();
+var T=new Date("2027-01-13T16:30:00-04:00").getTime();
 function p(n){return n<10?"0"+n:n}
 function tick(){var d=Math.max(0,T-Date.now());
  days.innerText=p(Math.floor(d/864e5));hours.innerText=p(Math.floor(d%864e5/36e5));
  minutes.innerText=p(Math.floor(d%36e5/6e4));seconds.innerText=p(Math.floor(d%6e4/1e3))}
 tick();setInterval(tick,1000);
-
-function pixField(id,value){return id+String(value.length).padStart(2,"0")+value}
-function pixCrc16(payload){
- var crc=0xFFFF;
- for(var i=0;i<payload.length;i++){
-  crc^=payload.charCodeAt(i)<<8;
-  for(var j=0;j<8;j++)crc=(crc&0x8000)?(crc<<1)^0x1021:crc<<1;
-  crc&=0xFFFF;
- }
- return crc.toString(16).toUpperCase().padStart(4,"0")
-}
-function pixText(text,max){
- return text.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^A-Za-z0-9 ]/g,"").toUpperCase().slice(0,max)
-}
-function valorPix(valor){
- var n=Number(String(valor).replace(/\./g,"").replace(",","."));
- return n.toFixed(2)
-}
-function gerarPix(valor){
- var merchant=pixField("00","BR.GOV.BCB.PIX")+pixField("01",PIX_KEY);
- var payload=pixField("00","01")+pixField("26",merchant)+pixField("52","0000")+
-  pixField("53","986")+pixField("54",valorPix(valor))+pixField("58","BR")+
-  pixField("59",pixText(PIX_NAME,25))+pixField("60",pixText(PIX_CITY,15))+
-  pixField("62",pixField("05","***"))+"6304";
- return payload+pixCrc16(payload)
-}
-function renderPix(valor){
- var code=gerarPix(valor),qr=document.getElementById("pixQrCode"),field=document.getElementById("pixCode");
- field.value=code;qr.innerHTML="";
- if(window.QRCode)new QRCode(qr,{text:code,width:200,height:200,colorDark:"#000000",colorLight:"#ffffff"})
-}
-function copiarPix(){
- var field=document.getElementById("pixCode"),button=document.getElementById("copyPixBtn");
- function ok(){var old=button.innerText;button.innerText="Pix copiado!";setTimeout(function(){button.innerText=old},1800)}
- if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(field.value).then(ok).catch(function(){field.select();document.execCommand("copy");ok()})}
- else{field.select();document.execCommand("copy");ok()}
-}
 
 function switchTab(ev,id){
  document.querySelectorAll(".gift-content").forEach(function(c){c.classList.remove("active")});
@@ -316,7 +275,6 @@ G.forEach(function(g,i){
  grid.appendChild(d)});
 grid.onclick=function(e){var i=e.target.getAttribute("data-i");if(i===null)return;
  cur={n:G[i][0],v:G[i][1]};modalGiftTitle.innerText=cur.n;modalGiftPrice.innerText="Valor sugerido: R$ "+cur.v;
- renderPix(cur.v);
  pixModal.style.display="flex"};
 function closePixModal(){pixModal.style.display="none"}
 window.onclick=function(e){if(e.target==pixModal)closePixModal()};
@@ -344,6 +302,5 @@ function confirmar(e){e.preventDefault();
  for(var i=0;i<22;i++){var e=document.createElement("span");e.className="pt";var w=6+Math.random()*9;
   e.style.cssText="left:"+(Math.random()*100)+"%;width:"+w+"px;height:"+(w*1.4)+"px;opacity:"+(.25+Math.random()*.5)+";animation-duration:"+(9+Math.random()*9)+"s;animation-delay:-"+(Math.random()*14)+"s";b.appendChild(e)}})();
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 </body>
 </html>
