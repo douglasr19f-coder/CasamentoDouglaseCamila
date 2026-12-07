@@ -66,6 +66,7 @@ section.s{padding:6rem 10%;background:rgba(20,29,17,.42);backdrop-filter:blur(3p
 .amazon-external-box p{font-size:1.15rem;color:#fff;margin-bottom:2rem}
 .modal{display:none;position:fixed;z-index:2000;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(5px);justify-content:center;align-items:center}
 .modal-content{background:#fff;padding:3rem 2.5rem;border-radius:20px;width:90%;max-width:480px;text-align:center;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.15);max-height:92vh;overflow:auto}
+#pixQrCode canvas,#pixQrCode img{display:block;padding:16px;background:#fff;border-radius:8px}
 .close-modal{position:absolute;top:20px;right:25px;font-size:1.8rem;cursor:pointer;color:#aaa}
 .close-modal:hover{color:var(--text-color)}
 .rsvp-form{max-width:650px;margin:0 auto;background:rgba(20,29,17,.82);backdrop-filter:blur(5px);padding:3.5rem;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.22);border:1px solid rgba(241,220,160,.28)}
@@ -229,10 +230,15 @@ section.s{padding:4rem 5%}.rsvp-form{padding:2rem 1.3rem}.section-title{font-siz
     <span class="close-modal" onclick="closePixModal()">&times;</span>
     <h3 id="modalGiftTitle" style="color:var(--olive-dark);margin-bottom:.3rem">Presentear</h3>
     <p id="modalGiftPrice" style="font-weight:700;color:var(--olive-primary);margin-bottom:1rem;font-size:1.1rem"></p>
-    <p style="font-size:.85rem;color:#666;margin-bottom:1rem">Copie o código abaixo e cole no app do seu banco. O valor já estará preenchido:</p>
-    <textarea id="pixCode" readonly aria-label="Código Pix copia e cola" style="width:100%;min-height:100px;resize:vertical;padding:.7rem;border:1px solid #ccc;border-radius:8px;font:.75rem monospace;margin-bottom:.7rem"></textarea>
-    <button class="btn-buy" type="button" onclick="copiarPix()">Copiar Pix copia e cola</button>
-    <p id="pixCopyMsg" aria-live="polite" style="font-size:.85rem;color:#666;margin-top:.7rem;min-height:1.4em"></p>
+    <p style="font-size:.85rem;color:#666;margin-bottom:.8rem">Escaneie o QR Code pelo app do seu banco. O valor já estará preenchido:</p>
+    <div id="pixQrCode" role="img" aria-label="QR Code Pix" style="display:flex;justify-content:center;min-height:200px;margin:0 auto 1rem"></div>
+    <p id="pixQrStatus" aria-live="polite" style="font-size:.85rem;color:#a33;margin-bottom:.7rem;min-height:1.4em"></p>
+    <details style="text-align:left;margin-top:.7rem">
+      <summary style="cursor:pointer;color:var(--olive-dark);font-size:.9rem">Prefere copiar o código Pix?</summary>
+      <textarea id="pixCode" readonly aria-label="Código Pix copia e cola" style="width:100%;min-height:90px;resize:vertical;padding:.7rem;border:1px solid #ccc;border-radius:8px;font:.75rem monospace;margin:.7rem 0"></textarea>
+      <button class="btn-buy" type="button" onclick="copiarPix()">Copiar Pix copia e cola</button>
+      <p id="pixCopyMsg" aria-live="polite" style="font-size:.85rem;color:#666;margin-top:.5rem;min-height:1.4em"></p>
+    </details>
     <p style="font-size:.9rem;color:#666;margin-top:1.4rem">Muito obrigado pelo carinho! 💚</p>
   </div>
 </div>
@@ -261,6 +267,7 @@ section.s{padding:4rem 5%}.rsvp-form{padding:2rem 1.3rem}.section-title{font-siz
 
 <footer><p>Com amor, Camila &amp; Douglas • 2027</p></footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha384-3zSEDfvllQohrq0PHL1fOXJuC/jSOO34H46t6UQfobFOmxE5BpjjaIJY5F2/bMnU" crossorigin="anonymous"></script>
 <script>
 var EMAILS="Douglasr1.9.f@gmail.com,Camedeiros36@gmail.com";
 // Cole aqui o endereço do Google Apps Script (veja o passo a passo). Enquanto estiver vazio, o site usa a lista abaixo e a confirmação vai por WhatsApp.
@@ -282,18 +289,17 @@ function switchTab(ev,id){
 
 var G=[
 ["Vale Açaí com Peixe Frito","100,00","1590080875515-8a3a8dc5735e"],
-["Passeio de Barco no Encontro das Águas","700,00","1507525428034-b723cf961d3e"],
-["Uma Volta na Ponta Negra com X-Caboquinho","250,00","1519046904884-53103b34b206"],
-["Tacacá no Largo de São Sebastião","150,00","1569718212165-3a8278d5f624"],
-["Curso Avançado de Paciência","300,00","1434030216411-0b793f4b4173"],
-["1ª Sessão de Terapia Pós-DR","450,00","1573497019940-1c28c88b4f3e"],
-["Resgate do Robô Aspirador Fugitivo","600,00","1518770660439-4636190af475"],
-["Fundo de Emergência para Pizza de Sábado","350,00","1513151233558-d860c5398176"],
-["Cota de Brigadeiro Antiestresse","200,00","1541781774459-bb2af2f05b55"],
-["Seguro Arranhão de Sofá / Pet","500,00","1543466835-00a7907e9de1"],
-["Vale-Silêncio em Dia de Jogo de Futebol","400,00","1511512578047-dfb367046420"],
-["Taxa de Consultoria \"No meu tempo era assim\"","550,00","1544717305-2782549b5136"],
-["Vai que né? Não custa tentar","1.000,00",""]];
+["Passeio de Barco no Encontro das Águas","350,00","1507525428034-b723cf961d3e"],
+["Uma Volta na Ponta Negra com X-Caboquinho","120,00","1519046904884-53103b34b206"],
+["Tacacá no Largo de São Sebastião","100,00","1569718212165-3a8278d5f624"],
+["Curso Avançado de Paciência","150,00","1434030216411-0b793f4b4173"],
+["1ª Sessão de Terapia Pós-DR","250,00","1573497019940-1c28c88b4f3e"],
+["Resgate do Robô Aspirador Fugitivo","300,00","1518770660439-4636190af475"],
+["Fundo de Emergência para Pizza de Sábado","120,00","1513151233558-d860c5398176"],
+["Cota de Brigadeiro Antiestresse","100,00","1541781774459-bb2af2f05b55"],
+["Seguro Arranhão de Sofá / Pet","150,00","1543466835-00a7907e9de1"],
+["Vale-Silêncio em Dia de Jogo de Futebol","100,00","1511512578047-dfb367046420"],
+["Taxa de Consultoria \"No meu tempo era assim\"","200,00","1544717305-2782549b5136"]];
 function sv(x){return '<svg viewBox="0 0 100 100" width="120" height="120" fill="none" stroke="#38461E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-hidden="true">'+x+'</svg>'}
 var ICONS=[
 sv('<path d="M15 52h70a35 33 0 0 1-70 0z" fill="#6b3a7d"/><path d="M28 52q22-12 44 0" fill="#e9c46a"/><ellipse cx="50" cy="36" rx="15" ry="8" fill="#f4a261"/><path d="M65 36l12-8v16z" fill="#f4a261"/><circle cx="42" cy="34" r="1.5" fill="#222"/>'),
@@ -307,8 +313,7 @@ sv('<path d="M50 90L14 24q36-16 72 0z" fill="#f4c26b"/><path d="M14 24q36-16 72 
 sv('<circle cx="32" cy="46" r="15" fill="#5a3825"/><circle cx="68" cy="46" r="15" fill="#5a3825"/><circle cx="50" cy="68" r="15" fill="#5a3825"/><path d="M26 40h3M36 52h3M64 38h3M72 52h3M44 64h3M54 74h3" stroke="#fff" stroke-width="2.5"/>'),
 sv('<path d="M22 40l-6-22l20 10M78 40l6-22l-20 10"  fill="#f4a261"/><circle cx="50" cy="55" r="30" fill="#f4a261"/><circle cx="40" cy="50" r="3" fill="#222"/><circle cx="60" cy="50" r="3" fill="#222"/><path d="M46 60h8l-4 5z" fill="#d1495b" stroke="#d1495b"/><path d="M8 58h20M8 66l18-4M92 58H72M92 66l-18-4"/>'),
 sv('<circle cx="40" cy="58" r="28" fill="#fff"/><path d="M40 46l11 8l-4 13H33l-4-13z" fill="#38461E"/><rect x="58" y="10" width="36" height="24" rx="8" fill="#fff"/><text x="76" y="27" font-size="14" text-anchor="middle" fill="#38461E" stroke="none" font-family="Arial" font-weight="700">shh</text>'),
-sv('<circle cx="50" cy="26" r="12" fill="#cfcfcf"/><circle cx="32" cy="60" r="16" fill="#fff"/><circle cx="68" cy="60" r="16" fill="#fff"/><path d="M48 58q2-4 4 0M16 56L8 48M84 56l8-8"/><path d="M26 82q24 10 48 0" stroke="#d1495b"/>'),
-sv('<circle cx="47" cy="54" r="34" fill="#f4c26b"/><circle cx="37" cy="48" r="3" fill="#222"/><path d="M54 48q5-6 10 0M36 64q12 12 25-2" stroke="#222"/><path d="M50 20V10M44 10h12M18 42l-8-5M76 37l8-5" stroke="#d1495b"/><rect x="69" y="10" width="25" height="23" rx="8" fill="#fff"/><path d="M74 32l-2 8 9-7" fill="#fff"/><text x="81.5" y="27" font-size="15" text-anchor="middle" fill="#38461E" stroke="none" font-family="Arial" font-weight="700">?</text>')
+sv('<circle cx="50" cy="26" r="12" fill="#cfcfcf"/><circle cx="32" cy="60" r="16" fill="#fff"/><circle cx="68" cy="60" r="16" fill="#fff"/><path d="M48 58q2-4 4 0M16 56L8 48M84 56l8-8"/><path d="M26 82q24 10 48 0" stroke="#d1495b"/>')
 ];
 var cur={n:"",v:""};
 var PIX_KEY="01128305283";
@@ -341,7 +346,13 @@ G.forEach(function(g,i){
 grid.onclick=function(e){var i=e.target.getAttribute("data-i");if(i===null)return;
  cur={n:G[i][0],v:G[i][1]};modalGiftTitle.innerText=cur.n;modalGiftPrice.innerText="Valor do Pix: R$ "+cur.v;
  var valor=Number(cur.v.replace(".","").replace(",","."));
- pixCode.value=gerarPixCopiaCola(valor);pixCopyMsg.textContent="";
+ var codigoPix=gerarPixCopiaCola(valor);
+ pixCode.value=codigoPix;pixCopyMsg.textContent="";pixQrCode.innerHTML="";pixQrStatus.textContent="";
+ if(typeof QRCode==="undefined"){
+  pixQrStatus.textContent="Não foi possível carregar o gerador do QR Code. Use o código Pix abaixo.";
+ }else{
+  new QRCode(pixQrCode,{text:codigoPix,width:200,height:200,colorDark:"#000000",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});
+ }
  pixModal.style.display="flex"};
 function copiarPix(){
  var campo=document.getElementById("pixCode"),mensagem=document.getElementById("pixCopyMsg");
