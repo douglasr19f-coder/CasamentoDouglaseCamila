@@ -10,12 +10,14 @@
 *{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
 body{font-family:'Montserrat',Arial,sans-serif;background-color:#F8F9F7;background-image:url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23556b2f' fill-opacity='0.05'%3E%3Cpath d='M80 75c-3.3 0-6 2.7-6 6 0 4.2 6 9 6 9s6-4.8 6-9c0-3.3-2.7-6-6-6z'/%3E%3Ctext x='40' y='35' font-family='Georgia, serif' font-style='italic' font-size='10' fill='%2338461e' fill-opacity='0.07'%3Elove%3C/text%3E%3Ctext x='90' y='105' font-family='Georgia, serif' font-style='italic' font-size='10' fill='%2338461e' fill-opacity='0.07'%3Elove%3C/text%3E%3Cpath d='M30 85c-2.5 0-4.5 2-4.5 4.5 0 3.2 4.5 6.5 4.5 6.5s4.5-3.3 4.5-6.5c0-2.5-2-4.5-4.5-4.5z'/%3E%3Cpath d='M95 25c-2.5 0-4.5 2-4.5 4.5 0 3.2 4.5 6.5 4.5 6.5s4.5-3.3 4.5-6.5c0-2.5-2-4.5-4.5-4.5z'/%3E%3C/g%3E%3C/svg%3E");color:var(--text-color);line-height:1.7;overflow-x:hidden}
 h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600}
-header{position:fixed;top:0;left:0;width:100%;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);box-shadow:0 4px 20px rgba(0,0,0,.04);z-index:1000;display:flex;justify-content:space-between;align-items:center;padding:1rem 6%}
-.logo{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.8rem;color:var(--olive-dark);letter-spacing:3px;font-weight:700}
+body{position:relative;isolation:isolate;background:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(20,29,17,.58),rgba(20,29,17,.68)),url(IMG_9262.jpg) center/cover no-repeat}
+header{position:fixed;top:0;left:0;width:100%;background:rgba(20,29,17,.72);backdrop-filter:blur(10px);box-shadow:0 4px 20px rgba(0,0,0,.18);z-index:1000;display:flex;justify-content:space-between;align-items:center;padding:1rem 6%}
+.logo{font-family:'Cormorant Garamond',Georgia,serif;font-size:1.8rem;color:#f1dca0;letter-spacing:3px;font-weight:700}
 nav ul{display:flex;list-style:none;gap:2.5rem}
-nav a{text-decoration:none;color:var(--text-color);font-size:.85rem;text-transform:uppercase;letter-spacing:2px;font-weight:500}
-nav a:hover{color:var(--olive-primary)}
-.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#fff;padding:90px 1rem 40px;overflow:hidden;background:linear-gradient(160deg,var(--olive-dark),var(--olive-primary))}
+nav a{text-decoration:none;color:#fff;font-size:.85rem;text-transform:uppercase;letter-spacing:2px;font-weight:500;text-shadow:0 1px 5px rgba(0,0,0,.5)}
+nav a:hover{color:#f1dca0}
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;color:#fff;padding:90px 1rem 40px;overflow:hidden;background:transparent}
 .hero-bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 25%,rgba(255,255,255,.14),transparent 60%);z-index:1}
 @keyframes slowZoom{0%{transform:scale(1)}100%{transform:scale(1.08)}}
 .hero-content{position:relative;z-index:2}
@@ -24,37 +26,37 @@ nav a:hover{color:var(--olive-primary)}
 .countdown-container{display:flex;gap:2rem;background:rgba(255,255,255,.18);backdrop-filter:blur(15px);padding:1.5rem 3rem;border-radius:50px;border:1px solid rgba(255,255,255,.35);box-shadow:0 15px 35px rgba(0,0,0,.2);justify-content:center}
 .countdown-item span{display:block;font-size:2.4rem;font-family:'Cormorant Garamond',Georgia,serif;font-weight:700}
 .countdown-item p{font-size:.7rem;letter-spacing:2px;text-transform:uppercase}
-section.s{padding:6rem 10%}
-.section-title{text-align:center;font-size:3rem;color:var(--olive-dark);margin-bottom:3.5rem}
-.section-title::after{content:'♥';display:block;font-size:1.2rem;color:var(--olive-primary);margin-top:10px}
+section.s{padding:6rem 10%;background:rgba(20,29,17,.42);backdrop-filter:blur(3px)}
+.section-title{text-align:center;font-size:3rem;color:#fff;margin-bottom:3.5rem;text-shadow:0 2px 10px rgba(0,0,0,.75)}
+.section-title::after{content:'♥';display:block;font-size:1.2rem;color:#f1dca0;margin-top:10px}
 .details-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2.5rem}
-.card{background:#fff;padding:3rem 2.5rem;border-radius:16px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.03);border-top:5px solid var(--olive-primary);transition:transform .3s}
+.card{background:rgba(20,29,17,.78);backdrop-filter:blur(5px);padding:3rem 2.5rem;border-radius:16px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.22);border-top:5px solid #aebd78;transition:transform .3s}
 .card:hover{transform:translateY(-5px)}
-.card h3{font-size:2rem;color:var(--olive-dark);margin-bottom:1.2rem}
-.card p{color:#555;margin-bottom:.5rem}
+.card h3{font-size:2rem;color:#f1dca0;margin-bottom:1.2rem}
+.card p{color:#fff;margin-bottom:.5rem}
 .gift-tabs{display:flex;justify-content:center;gap:1.2rem;margin-bottom:3.5rem;flex-wrap:wrap}
-.tab-btn{padding:.9rem 2.5rem;border:2px solid var(--olive-primary);background:#fff;color:var(--olive-dark);font:500 .9rem 'Montserrat',Arial,sans-serif;border-radius:30px;cursor:pointer;transition:all .3s}
+.tab-btn{padding:.9rem 2.5rem;border:2px solid #aebd78;background:rgba(20,29,17,.72);color:#fff;font:500 .9rem 'Montserrat',Arial,sans-serif;border-radius:30px;cursor:pointer;transition:all .3s}
 .tab-btn.active,.tab-btn:hover{background:var(--olive-primary);color:#fff;box-shadow:0 5px 15px rgba(85,107,47,.3)}
 .gift-content{display:none}.gift-content.active{display:block}
 .crazy-gifts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2.2rem}
-.gift-card{background:#fff;border-radius:14px;padding:1.5rem;text-align:center;box-shadow:0 8px 25px rgba(0,0,0,.04);transition:all .3s;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(85,107,47,.1)}
+.gift-card{background:rgba(20,29,17,.82);backdrop-filter:blur(5px);border-radius:14px;padding:1.5rem;text-align:center;box-shadow:0 8px 25px rgba(0,0,0,.22);transition:all .3s;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(241,220,160,.28)}
 .gift-card:hover{transform:translateY(-5px);box-shadow:0 12px 35px rgba(0,0,0,.08)}
-.gi{height:170px;display:flex;align-items:center;justify-content:center;background:var(--olive-light);border-radius:10px;margin-bottom:1.2rem}
+.gi{height:170px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.12);border-radius:10px;margin-bottom:1.2rem}
 .couple{width:min(340px,82vw);height:auto;display:block;margin:0 auto 1.4rem}
 .gift-card img{width:100%;height:170px;object-fit:cover;border-radius:10px;margin-bottom:1.2rem}
-.gift-card h4{font-size:1.2rem;color:var(--olive-dark);margin-bottom:.5rem}
-.price{font-weight:700;color:var(--olive-primary);font-size:1.1rem;margin-bottom:1.2rem;display:block}
+.gift-card h4{font-size:1.2rem;color:#fff;margin-bottom:.5rem}
+.price{font-weight:700;color:#d5e0a6;font-size:1.1rem;margin-bottom:1.2rem;display:block}
 .btn-buy{display:inline-block;background:var(--olive-primary);color:#fff;padding:.7rem 1.4rem;border-radius:25px;text-decoration:none;font:500 .85rem 'Montserrat',Arial,sans-serif;cursor:pointer;border:none;transition:all .3s;width:100%}
 .btn-buy:hover{background:var(--olive-dark)}
-.amazon-external-box{background:#fff;text-align:center;padding:5rem 3rem;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.03);max-width:700px;margin:0 auto;border:1px solid rgba(85,107,47,.1)}
-.amazon-external-box p{font-size:1.15rem;color:#555;margin-bottom:2rem}
+.amazon-external-box{background:rgba(20,29,17,.82);backdrop-filter:blur(5px);text-align:center;padding:5rem 3rem;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.22);max-width:700px;margin:0 auto;border:1px solid rgba(241,220,160,.28)}
+.amazon-external-box p{font-size:1.15rem;color:#fff;margin-bottom:2rem}
 .modal{display:none;position:fixed;z-index:2000;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(5px);justify-content:center;align-items:center}
 .modal-content{background:#fff;padding:3rem 2.5rem;border-radius:20px;width:90%;max-width:480px;text-align:center;position:relative;box-shadow:0 20px 50px rgba(0,0,0,.15);max-height:92vh;overflow:auto}
 .close-modal{position:absolute;top:20px;right:25px;font-size:1.8rem;cursor:pointer;color:#aaa}
 .close-modal:hover{color:var(--text-color)}
-.rsvp-form{max-width:650px;margin:0 auto;background:#fff;padding:3.5rem;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.03);border:1px solid rgba(85,107,47,.1)}
+.rsvp-form{max-width:650px;margin:0 auto;background:rgba(20,29,17,.82);backdrop-filter:blur(5px);padding:3.5rem;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.22);border:1px solid rgba(241,220,160,.28)}
 .form-group{margin-bottom:1.5rem;text-align:left}
-.form-group label{display:block;margin-bottom:.6rem;font-size:.9rem;font-weight:600;color:var(--olive-dark)}
+.form-group label{display:block;margin-bottom:.6rem;font-size:.9rem;font-weight:600;color:#fff}
 .form-group input,.form-group select{width:100%;padding:.9rem 1rem;border:1px solid #ddd;border-radius:8px;font:.95rem 'Montserrat',Arial,sans-serif;background:#FAFAFA}
 .form-group input:focus{outline:none;border-color:var(--olive-primary)}
 .suggestions-box{max-height:150px;overflow-y:auto;border:1px solid #ddd;border-top:none;background:#fff;position:absolute;width:100%;z-index:10;display:none;border-radius:0 0 8px 8px}
@@ -64,8 +66,8 @@ section.s{padding:6rem 10%}
 .btn-submit:hover{background:var(--olive-primary)}
 .form-group textarea{width:100%;padding:.9rem 1rem;border:1px solid #ddd;border-radius:8px;font:.95rem Montserrat,Arial,sans-serif;background:#FAFAFA;resize:vertical}
 .mapbox{border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.06);min-height:300px}.mapbox iframe{width:100%;height:100%;min-height:300px;border:0;display:block}
-footer{text-align:center;padding:3.5rem;background:var(--olive-light);color:var(--olive-dark);font-size:.9rem;letter-spacing:1px}
-@media(max-width:768px){.hero h1{font-size:3rem}.countdown-container{padding:1rem 1.2rem;gap:1rem}.countdown-item span{font-size:1.8rem}
+footer{text-align:center;padding:3.5rem;background:rgba(20,29,17,.82);backdrop-filter:blur(5px);color:#fff;font-size:.9rem;letter-spacing:1px}
+@media(max-width:900px){.hero h1{font-size:3rem}.countdown-container{padding:1rem 1.2rem;gap:1rem}.countdown-item span{font-size:1.8rem}
 .logo{display:none}header{padding:.7rem 3%}nav{width:100%;overflow-x:auto}nav ul{gap:1.1rem;justify-content:center;white-space:nowrap}nav a{font-size:.7rem;letter-spacing:1px}
 section.s{padding:4rem 5%}.rsvp-form{padding:2rem 1.3rem}.section-title{font-size:2.3rem}}
 .couple.emblem{width:min(300px,76vw);animation:cpop 1.2s cubic-bezier(.2,.8,.2,1) both}
@@ -77,16 +79,21 @@ section.s{padding:4rem 5%}.rsvp-form{padding:2rem 1.3rem}.section-title{font-siz
 @media (prefers-reduced-motion:reduce){.couple.emblem,.hero h1,.hero p.d,.countdown-container{animation:none}.pt{display:none}}
 /* ---- fotos de fundo ---- */
 .hero{justify-content:flex-end}
-.hero-bg{background:linear-gradient(180deg,rgba(32,42,16,.74) 0%,rgba(32,42,16,.10) 28%,rgba(32,42,16,.16) 50%,rgba(32,42,16,.88) 100%),url(foto-vertical.jpg) center 20%/cover no-repeat;animation:kb 26s ease-in-out infinite alternate}
-@keyframes kb{from{transform:scale(1)}to{transform:scale(1.07)}}
-@media (min-aspect-ratio:1/1){.hero-bg{background-image:linear-gradient(180deg,rgba(32,42,16,.74) 0%,rgba(32,42,16,.10) 28%,rgba(32,42,16,.16) 50%,rgba(32,42,16,.88) 100%),url(foto-horizontal.jpg);background-position:center 42%}}
+.hero-bg{background:linear-gradient(180deg,rgba(32,42,16,.42),transparent 30%,rgba(32,42,16,.54));}
 .hero-content{display:flex;flex-direction:column;align-items:center;width:100%;flex:1;min-height:calc(100vh - 130px)}
 .hero-content .couple.emblem{order:-1;width:min(132px,32vw);margin:0 auto auto}
 .hero h1{margin-top:1rem}
-.band{position:relative;height:clamp(300px,50vw,480px);background:var(--img) var(--pos)/cover no-repeat}
-.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(32,42,16,0) 52%,rgba(32,42,16,.78))}
-.band p{position:absolute;z-index:1;left:0;right:0;bottom:1.5rem;margin:0;padding:0 1.2rem;text-align:center;color:#fff;font:italic 600 clamp(1.15rem,3.8vw,1.8rem)/1.35 'Cormorant Garamond',Georgia,serif;text-shadow:0 2px 12px rgba(0,0,0,.55)}
-@media (prefers-reduced-motion:reduce){.hero-bg{animation:none}}
+.photo-slideshow{position:relative;height:min(calc(100vh - 64px),1200px);min-height:360px;scroll-margin-top:64px;overflow:hidden;background:rgba(10,15,10,.55)}
+.photo-slide{position:absolute;inset:0;display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility .8s}
+.photo-slide.active{opacity:1;visibility:visible}
+.photo-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.slide-control{position:absolute;z-index:2;top:50%;transform:translateY(-50%);width:3rem;height:3rem;border:1px solid rgba(255,255,255,.7);border-radius:50%;background:rgba(20,29,17,.68);color:#fff;font-size:1.7rem;cursor:pointer}
+.slide-control:hover{background:var(--olive-primary)}
+.slide-prev{left:1rem}.slide-next{right:1rem}
+.slide-dots{position:absolute;z-index:2;bottom:1rem;left:0;right:0;display:flex;justify-content:center;gap:.65rem}
+.slide-dot{width:.7rem;height:.7rem;padding:0;border:1px solid #fff;border-radius:50%;background:rgba(255,255,255,.35);cursor:pointer}
+.slide-dot.active{background:#f1dca0;border-color:#f1dca0}
+@media (prefers-reduced-motion:reduce){.photo-slide{transition:none}}
 </style>
 </head>
 <body>
@@ -137,6 +144,27 @@ section.s{padding:4rem 5%}.rsvp-form{padding:2rem 1.3rem}.section-title{font-siz
   </div>
 </section>
 
+<section class="photo-slideshow" aria-label="Fotos do casal">
+  <div class="photo-slide active" aria-hidden="false"><img src="foto-horizontal.jpg" alt="Camila e Douglas juntos na escadaria"></div>
+  <div class="photo-slide" aria-hidden="true"><img src="foto-vertical.jpg" alt="Camila e Douglas em frente ao Teatro Amazonas"></div>
+  <div class="photo-slide" aria-hidden="true"><img src="IMG_8706.jpg" alt="Camila abraçando Douglas durante o ensaio fotográfico"></div>
+  <div class="photo-slide" aria-hidden="true"><img src="IMG_8700.jpg" alt="Camila e Douglas trocando um olhar carinhoso"></div>
+  <div class="photo-slide" aria-hidden="true"><img src="IMG_8976.jpg" alt="Camila e Douglas em pose romântica diante do Teatro Amazonas"></div>
+  <div class="photo-slide" aria-hidden="true"><img src="IMG_9305.jpg" alt="Camila e Douglas diante do Teatro Amazonas"></div>
+  <div class="photo-slide" aria-hidden="true"><img src="IMG_9631.jpg" alt="Camila e Douglas juntos durante o ensaio fotográfico"></div>
+  <button class="slide-control slide-prev" type="button" aria-label="Foto anterior">&#8249;</button>
+  <button class="slide-control slide-next" type="button" aria-label="Próxima foto">&#8250;</button>
+  <div class="slide-dots">
+    <button class="slide-dot active" type="button" aria-label="Mostrar foto 1" aria-current="true"></button>
+    <button class="slide-dot" type="button" aria-label="Mostrar foto 2"></button>
+    <button class="slide-dot" type="button" aria-label="Mostrar foto 3"></button>
+    <button class="slide-dot" type="button" aria-label="Mostrar foto 4"></button>
+    <button class="slide-dot" type="button" aria-label="Mostrar foto 5"></button>
+    <button class="slide-dot" type="button" aria-label="Mostrar foto 6"></button>
+    <button class="slide-dot" type="button" aria-label="Mostrar foto 7"></button>
+  </div>
+</section>
+
 <section class="s" id="detalhes">
   <h2 class="section-title">Cerimônia</h2>
   <div class="details-grid">
@@ -150,12 +178,12 @@ section.s{padding:4rem 5%}.rsvp-form{padding:2rem 1.3rem}.section-title{font-siz
     <div class="card">
       <h3>Dress Code</h3>
       <p><strong>Social</strong></p>
-      <p style="margin-top:1rem;font-size:.9rem;color:#666">Pedimos gentilmente que evitem tons de branco e marfim. A paleta verde-oliva será reservada às madrinhas e o terno cinza será reservado aos padrinhos.</p>
+      <p style="margin-top:1rem;font-size:.9rem;color:#fff">Pedimos gentilmente que evitem tons de branco e marfim. A paleta verde-oliva será reservada às madrinhas e o terno cinza será reservado aos padrinhos.</p>
     </div>
   </div>
 </section>
 
-<section class="s" id="local" style="background:var(--olive-light)">
+<section class="s" id="local">
   <h2 class="section-title">Local</h2>
   <div class="details-grid" style="max-width:900px;margin:0 auto">
     <div class="card" style="display:flex;flex-direction:column;justify-content:center;align-items:center">
@@ -166,8 +194,6 @@ section.s{padding:4rem 5%}.rsvp-form{padding:2rem 1.3rem}.section-title{font-siz
     <div class="mapbox"><iframe title="Mapa do local" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Spetaculos+Eventos+R.+Alexandre+Magno+1005+Manaus+AM&output=embed"></iframe></div>
   </div>
 </section>
-
-<section class="band" style="--img:url(foto-historia.jpg);--pos:center 40%" role="img" aria-label="Foto do casal em frente às janelas verdes"><p>A nossa história não estaria completa sem vocês.</p></section>
 
 <section class="s" id="presentes">
   <h2 class="section-title">Lista de Presentes</h2>
@@ -195,8 +221,6 @@ section.s{padding:4rem 5%}.rsvp-form{padding:2rem 1.3rem}.section-title{font-siz
   </div>
 </div>
 
-<section class="band" style="--img:url(foto-vertical.jpg);--pos:center 40%" role="img" aria-label="Foto do casal em frente ao Teatro Amazonas"><p>Esperamos por você.</p></section>
-
 <section class="s" id="rsvp">
   <h2 class="section-title">Confirmação de Presença</h2>
   <div class="rsvp-form">
@@ -213,7 +237,7 @@ section.s{padding:4rem 5%}.rsvp-form{padding:2rem 1.3rem}.section-title{font-siz
           <option value="Infelizmente não poderei comparecer">Infelizmente não poderei comparecer</option>
         </select>
       </div>
-      <p id="rsvpMsg" style="text-align:center;font-weight:600;color:var(--olive-dark);min-height:1.6em"></p>
+      <p id="rsvpMsg" style="text-align:center;font-weight:600;color:#f1dca0;min-height:1.6em"></p>
       <button type="submit" class="btn-submit">Confirmar presença</button>
     </form>
   </div>
@@ -301,6 +325,42 @@ function confirmar(e){e.preventDefault();
 (function(){var b=document.querySelector(".hero-bg");if(!b)return;
  for(var i=0;i<22;i++){var e=document.createElement("span");e.className="pt";var w=6+Math.random()*9;
   e.style.cssText="left:"+(Math.random()*100)+"%;width:"+w+"px;height:"+(w*1.4)+"px;opacity:"+(.25+Math.random()*.5)+";animation-duration:"+(9+Math.random()*9)+"s;animation-delay:-"+(Math.random()*14)+"s";b.appendChild(e)}})();
+(function(){
+ var slider=document.querySelector(".photo-slideshow");
+ if(!slider)return;
+ var slides=Array.prototype.slice.call(slider.querySelectorAll(".photo-slide"));
+ var dots=Array.prototype.slice.call(slider.querySelectorAll(".slide-dot"));
+ var current=0,timer;
+ function showSlide(index){
+  current=(index+slides.length)%slides.length;
+  slides.forEach(function(slide,i){
+   var active=i===current;
+   slide.classList.toggle("active",active);
+   slide.setAttribute("aria-hidden",active?"false":"true");
+  });
+  dots.forEach(function(dot,i){
+   var active=i===current;
+   dot.classList.toggle("active",active);
+   if(active)dot.setAttribute("aria-current","true");
+   else dot.removeAttribute("aria-current");
+  });
+ }
+ function startTimer(){
+  window.clearInterval(timer);
+  if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+   timer=window.setInterval(function(){showSlide(current+1)},6000);
+  }
+ }
+ slider.querySelector(".slide-prev").addEventListener("click",function(){showSlide(current-1);startTimer()});
+ slider.querySelector(".slide-next").addEventListener("click",function(){showSlide(current+1);startTimer()});
+ dots.forEach(function(dot,i){dot.addEventListener("click",function(){showSlide(i);startTimer()})});
+ slider.addEventListener("mouseenter",function(){window.clearInterval(timer)});
+ slider.addEventListener("mouseleave",startTimer);
+ slider.addEventListener("focusin",function(){window.clearInterval(timer)});
+ slider.addEventListener("focusout",function(e){if(!slider.contains(e.relatedTarget))startTimer()});
+ document.addEventListener("visibilitychange",function(){if(document.hidden)window.clearInterval(timer);else startTimer()});
+ startTimer();
+})();
 </script>
 </body>
 </html>
