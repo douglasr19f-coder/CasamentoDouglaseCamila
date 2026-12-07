@@ -289,17 +289,18 @@ function switchTab(ev,id){
 
 var G=[
 ["Vale Açaí com Peixe Frito","100,00","1590080875515-8a3a8dc5735e"],
-["Passeio de Barco no Encontro das Águas","350,00","1507525428034-b723cf961d3e"],
-["Uma Volta na Ponta Negra com X-Caboquinho","120,00","1519046904884-53103b34b206"],
-["Tacacá no Largo de São Sebastião","100,00","1569718212165-3a8278d5f624"],
-["Curso Avançado de Paciência","150,00","1434030216411-0b793f4b4173"],
-["1ª Sessão de Terapia Pós-DR","250,00","1573497019940-1c28c88b4f3e"],
-["Resgate do Robô Aspirador Fugitivo","300,00","1518770660439-4636190af475"],
-["Fundo de Emergência para Pizza de Sábado","120,00","1513151233558-d860c5398176"],
-["Cota de Brigadeiro Antiestresse","100,00","1541781774459-bb2af2f05b55"],
-["Seguro Arranhão de Sofá / Pet","150,00","1543466835-00a7907e9de1"],
-["Vale-Silêncio em Dia de Jogo de Futebol","100,00","1511512578047-dfb367046420"],
-["Taxa de Consultoria \"No meu tempo era assim\"","200,00","1544717305-2782549b5136"]];
+["Passeio de Barco no Encontro das Águas","700,00","1507525428034-b723cf961d3e"],
+["Uma Volta na Ponta Negra com X-Caboquinho","250,00","1519046904884-53103b34b206"],
+["Tacacá no Largo de São Sebastião","150,00","1569718212165-3a8278d5f624"],
+["Curso Avançado de Paciência","300,00","1434030216411-0b793f4b4173"],
+["1ª Sessão de Terapia Pós-DR","450,00","1573497019940-1c28c88b4f3e"],
+["Resgate do Robô Aspirador Fugitivo","600,00","1518770660439-4636190af475"],
+["Fundo de Emergência para Pizza de Sábado","350,00","1513151233558-d860c5398176"],
+["Cota de Brigadeiro Antiestresse","200,00","1541781774459-bb2af2f05b55"],
+["Seguro Arranhão de Sofá / Pet","500,00","1543466835-00a7907e9de1"],
+["Vale-Silêncio em Dia de Jogo de Futebol","400,00","1511512578047-dfb367046420"],
+["Taxa de Consultoria \"No meu tempo era assim\"","550,00","1544717305-2782549b5136"],
+["Vai que né? Não custa tentar","1.000,00",""]];
 function sv(x){return '<svg viewBox="0 0 100 100" width="120" height="120" fill="none" stroke="#38461E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-hidden="true">'+x+'</svg>'}
 var ICONS=[
 sv('<path d="M15 52h70a35 33 0 0 1-70 0z" fill="#6b3a7d"/><path d="M28 52q22-12 44 0" fill="#e9c46a"/><ellipse cx="50" cy="36" rx="15" ry="8" fill="#f4a261"/><path d="M65 36l12-8v16z" fill="#f4a261"/><circle cx="42" cy="34" r="1.5" fill="#222"/>'),
@@ -313,7 +314,8 @@ sv('<path d="M50 90L14 24q36-16 72 0z" fill="#f4c26b"/><path d="M14 24q36-16 72 
 sv('<circle cx="32" cy="46" r="15" fill="#5a3825"/><circle cx="68" cy="46" r="15" fill="#5a3825"/><circle cx="50" cy="68" r="15" fill="#5a3825"/><path d="M26 40h3M36 52h3M64 38h3M72 52h3M44 64h3M54 74h3" stroke="#fff" stroke-width="2.5"/>'),
 sv('<path d="M22 40l-6-22l20 10M78 40l6-22l-20 10"  fill="#f4a261"/><circle cx="50" cy="55" r="30" fill="#f4a261"/><circle cx="40" cy="50" r="3" fill="#222"/><circle cx="60" cy="50" r="3" fill="#222"/><path d="M46 60h8l-4 5z" fill="#d1495b" stroke="#d1495b"/><path d="M8 58h20M8 66l18-4M92 58H72M92 66l-18-4"/>'),
 sv('<circle cx="40" cy="58" r="28" fill="#fff"/><path d="M40 46l11 8l-4 13H33l-4-13z" fill="#38461E"/><rect x="58" y="10" width="36" height="24" rx="8" fill="#fff"/><text x="76" y="27" font-size="14" text-anchor="middle" fill="#38461E" stroke="none" font-family="Arial" font-weight="700">shh</text>'),
-sv('<circle cx="50" cy="26" r="12" fill="#cfcfcf"/><circle cx="32" cy="60" r="16" fill="#fff"/><circle cx="68" cy="60" r="16" fill="#fff"/><path d="M48 58q2-4 4 0M16 56L8 48M84 56l8-8"/><path d="M26 82q24 10 48 0" stroke="#d1495b"/>')
+sv('<circle cx="50" cy="26" r="12" fill="#cfcfcf"/><circle cx="32" cy="60" r="16" fill="#fff"/><circle cx="68" cy="60" r="16" fill="#fff"/><path d="M48 58q2-4 4 0M16 56L8 48M84 56l8-8"/><path d="M26 82q24 10 48 0" stroke="#d1495b"/>'),
+sv('<circle cx="46" cy="57" r="32" fill="#f4c26b"/><circle cx="36" cy="48" r="3" fill="#222"/><path d="M55 48q5-6 10 0" stroke="#222"/><ellipse cx="48" cy="67" rx="8" ry="7" fill="#fff"/><path d="M24 35l-7-8M64 28l5-9" stroke="#d1495b" stroke-width="4"/><rect x="68" y="8" width="27" height="25" rx="8" fill="#fff"/><path d="M73 32l-2 8 10-7" fill="#fff"/><text x="81.5" y="27" font-size="17" text-anchor="middle" fill="#38461E" stroke="none" font-family="Arial" font-weight="700">?</text>')
 ];
 var cur={n:"",v:""};
 var PIX_KEY="01128305283";
